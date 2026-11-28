@@ -17,7 +17,16 @@ create table if not exists public.inquiries (
   delivery text,
   notes text
 );
+alter table public.inquiries add column if not exists form_no text;
+alter table public.inquiries add column if not exists shoot text;
+alter table public.inquiries add column if not exists shoot_date date;
+alter table public.inquiries add column if not exists flexible_date boolean default false;
+alter table public.inquiries add column if not exists city text;
+alter table public.inquiries add column if not exists location text;
+alter table public.inquiries add column if not exists delivery text;
+alter table public.inquiries add column if not exists notes text;
 alter table public.inquiries add column if not exists status text not null default 'new';
+grant insert on public.inquiries to anon, authenticated;
 alter table public.inquiries enable row level security;
 
 -- 2. Admin allow-list -------------------------------------------------------

@@ -111,6 +111,7 @@ input,select,textarea,button{font:inherit;color:inherit}
                 <sc-if value="{{ r.hasNotes }}" hint-placeholder-val="{{ false }}">
                   <p style="margin:0;font-family:'Courier Prime',monospace;font-size:14px;line-height:1.55;white-space:pre-wrap;color:#3d3a35">{{ r.notes }}</p>
                 </sc-if>
+                <button onClick="{{ r.onDelete }}" style="align-self:flex-start;background:none;border:0;padding:6px 0;cursor:pointer;font-family:'Courier Prime',monospace;font-size:13px;color:#a8352a;border-bottom:1px solid #a8352a">{{ r.delLabel }}</button>
               </div>
             </article>
           </sc-for>
@@ -202,6 +203,19 @@ input,select,textarea,button{font:inherit;color:inherit}
               <span style="font-family:'Courier Prime',monospace;font-size:12px;color:#6b665d">{{ f.state }}</span>
             </div>
             <textarea rows="{{ f.rows }}" value="{{ f.value }}" onChange="{{ f.onInput }}" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #cfc9bd;background:#fbfaf7;font-family:'Archivo Narrow',sans-serif;font-size:17px;line-height:1.45;resize:vertical;outline:none" style-focus="border-color:#161513"></textarea>
+            <sc-if value="{{ f.hasFmt }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap">
+                <label style="display:flex;flex-direction:column;gap:4px;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.06em;color:#4a463f">FONT
+                  <select value="{{ f.font }}" onChange="{{ f.onFont }}" style="min-height:38px;padding:0 10px;border:1px solid #cfc9bd;background:#fbfaf7;font-family:'Archivo Narrow',sans-serif;font-size:15px;letter-spacing:0;cursor:pointer">
+                    <sc-for list="{{ f.fontOpts }}" as="fo" hint-placeholder-count="8"><option value="{{ fo.v }}">{{ fo.label }}</option></sc-for>
+                  </select>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:4px;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.06em;color:#4a463f">SIZE (PX)
+                  <input type="number" min="8" max="160" step="1" value="{{ f.size }}" onChange="{{ f.onSize }}" onBlur="{{ f.onSizeSave }}" placeholder="Default" style="width:110px;min-height:38px;box-sizing:border-box;padding:0 10px;border:1px solid #cfc9bd;background:#fbfaf7;font-family:'Archivo Narrow',sans-serif;font-size:15px;letter-spacing:0;outline:none" style-focus="border-color:#161513">
+                </label>
+                <span style="font-family:'Courier Prime',monospace;font-size:11px;color:#6b665d;padding-bottom:10px">Saves on change · size is the desktop size, phones scale it down · empty = default</span>
+              </div>
+            </sc-if>
             <div style="display:flex;gap:18px;align-items:center">
               <button onClick="{{ f.onSave }}" disabled="{{ f.clean }}" style="min-height:40px;padding:0 20px;border:0;background:{{ f.saveBg }};color:#f3f1ec;cursor:pointer;font-family:'Courier Prime',monospace;font-size:13px;letter-spacing:0.08em">SAVE</button>
               <sc-if value="{{ f.custom }}" hint-placeholder-val="{{ false }}">
@@ -272,6 +286,7 @@ const TEXTS = [
   { k: 'txt:cat.5', label: 'CATEGORY 05 · NAME', def: 'Personal Portrait', rows: 1 },
   { k: 'txt:hero.tagline', label: 'HOME · HERO TAGLINE', def: 'Photography shaped around your vision.', rows: 2 },
   { k: 'url:instagram', label: 'INSTAGRAM LINK', def: 'https://instagram.com', rows: 1 },
+  { k: 'url:facebook', label: 'FACEBOOK LINK', def: 'https://facebook.com', rows: 1 },
   { k: 'txt:hero.title', label: 'HOME · HERO HEADLINE', def: 'For the way you dream', rows: 2 },
   { k: 'txt:mood', label: 'HOME · ITALIC QUOTE', def: 'a mood you want to explore, a story you want to tell, a side of yourself you haven’t seen before.', rows: 3 },
   { k: 'txt:bts', label: 'HOME · PERSONAL PORTRAIT PARAGRAPH', def: 'At NON STUDIO, these are our starting points. Through conversation, thoughtful styling, and a considered approach to light and composition, we create photographs that feel personal to you.', rows: 4 },
@@ -280,9 +295,15 @@ const TEXTS = [
   { k: 'txt:contact.title', label: 'CONTACT · HEADLINE', def: 'Let’s make something yours.', rows: 2 },
   { k: 'txt:contact.lead1', label: 'CONTACT · LINE 1', def: 'Tell us what you have in mind. We’ll help with the rest.', rows: 2 },
   { k: 'txt:contact.lead2', label: 'CONTACT · LINE 2', def: 'Choose your preferences below to start a conversation.', rows: 2 },
+  { k: 'txt:email.subject', label: 'EMAIL TO CLIENT · SUBJECT  ·  fill-ins: {first_name} {name} {shoot} {date} {form_no}', def: 'We received your inquiry · NON STUDIO No. {form_no}', rows: 1 },
+  { k: 'txt:email.heading', label: 'EMAIL TO CLIENT · HEADING', def: 'Thank you, {first_name}.', rows: 1 },
+  { k: 'txt:email.intro', label: 'EMAIL TO CLIENT · OPENING  ·  shown above the summary of what they sent', def: 'We’ve received your session inquiry and we’re glad you reached out. Here’s what you sent us:', rows: 3 },
+  { k: 'txt:email.closing', label: 'EMAIL TO CLIENT · CLOSING  ·  blank line = new paragraph', def: 'Your date is a request, not a booking yet. We’ll be in touch by email to confirm availability and talk through the details.\n\nIf you have any questions in the meantime, just reply to this email.', rows: 5 },
+  { k: 'txt:email.signoff', label: 'EMAIL TO CLIENT · SIGN-OFF', def: '— NON STUDIO', rows: 2 },
   { k: 'txt:about.name', label: 'ABOUT · NAME', def: 'Photographer Name', rows: 1 },
   { k: 'txt:about.bio', label: 'ABOUT · BIO', def: 'Photographer bio goes here.', rows: 8 }
-].concat(CATS.flatMap((c, i) => ['Light first, then the person in it.', 'Shot on location · natural light · minimal retouching', 'Every frame begins with a conversation.', 'Selected frames, 2024 — 2026'].map((d, j) => ({ k: 'txt:gal.' + (i + 1) + '.' + (j + 1), label: 'GALLERY · ' + String(c).toUpperCase() + ' · TEXT ' + (j + 1) + (['  (large)', '  (small)', '  (italic)', '  (caps)'][j]) + ' · leave empty to hide', def: d, rows: 2 }))));
+].concat(CATS.flatMap((c, i) => ['Light first, then the person in it.', 'Shot on location · natural light · minimal retouching', 'Every frame begins with a conversation.', 'Selected frames, 2024 — 2026'].map((d, j) => ({ k: 'txt:gal.' + (i + 1) + '.' + (j + 1), gal: 'gal.' + (i + 1) + '.' + (j + 1), label: 'GALLERY · ' + String(c).toUpperCase() + ' · TEXT ' + (j + 1) + (['  (large)', '  (small)', '  (italic)', '  (caps)'][j]) + ' · leave empty to hide', def: d, rows: 2 }))));
+const FONT_OPTS = [['', 'Default'], ['times', 'Times New Roman'], ['instrument', 'Instrument Serif'], ['archivo', 'Archivo Narrow'], ['courier', 'Courier Prime'], ['mono', 'Share Tech Mono'], ['vibes', 'Great Vibes (script)'], ['rocksalt', 'Rock Salt (handwritten)']].map(([v, label]) => ({ v, label }));
 const STATUSES = ['new', 'replied', 'booked', 'archived'];
 const SC = { new: '#a8352a', replied: '#6b665d', booked: '#161513', archived: '#a39a88' };
 const fmt = iso => { const d = new Date(iso); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
@@ -340,6 +361,13 @@ class Component extends DCLogic {
     if (b.error) this.flash('Content: ' + b.error.message);
     const content = {}; (b.data || []).forEach(r => { content[r.key] = r.value; });
     this.setState({ rows: a.data || [], content });
+  }
+  async delInq(id) {
+    if (this.state.confirmDel !== id) { this.setState({ confirmDel: id }); clearTimeout(this.cdT); this.cdT = setTimeout(() => this.setState({ confirmDel: null }), 4000); return; }
+    const prev = this.state.rows;
+    this.setState({ rows: prev.filter(r => r.id !== id), confirmDel: null });
+    const { error } = await this.sb.from('inquiries').delete().eq('id', id);
+    if (error) { this.setState({ rows: prev }); this.flash('Could not delete: ' + error.message); } else this.flash('Inquiry deleted');
   }
   async setStatus(id, status) {
     const prev = this.state.rows;
@@ -430,7 +458,8 @@ class Component extends DCLogic {
           when: r.shoot_date ? fmtDay(r.shoot_date) : (r.flexible_date ? 'Flexible date' : 'No date chosen'),
           where: [r.city, r.location].filter(Boolean).join(' · ') || '—',
           delivery: r.delivery || 'Standard', notes: r.notes || '', hasNotes: !!r.notes,
-          status: st, statusColor: SC[st] || '#161513', onStatus: e => this.setStatus(r.id, e.target.value)
+          status: st, statusColor: SC[st] || '#161513', onStatus: e => this.setStatus(r.id, e.target.value),
+          delLabel: s.confirmDel === r.id ? 'Click again to confirm' : 'Delete', onDelete: () => this.delInq(r.id)
         };
       }),
       cropOpen: !!c, cropTitle: c ? c.title : '', cropSrc: c ? c.src : '', cropRatio: c ? String(c.A) : '1',
@@ -473,7 +502,16 @@ class Component extends DCLogic {
       fields: TEXTS.map(t => {
         const saved = s.content[t.k], cur = saved != null ? saved : t.def, draft = s.drafts[t.k];
         const value = draft != null ? draft : cur, dirty = draft != null && draft !== cur;
-        return { label: t.label, rows: t.rows, value, clean: !dirty, saveBg: dirty ? '#1d1a16' : '#b8b2a7',
+        const fk = t.gal ? 'font:' + t.gal : '', zk = t.gal ? 'size:' + t.gal : '';
+        const fmt = t.gal ? { hasFmt: true, fontOpts: FONT_OPTS, font: s.content[fk] || '',
+          onFont: async e => { const v = e.target.value; if (await (v ? this.putKey(fk, v) : this.dropKey(fk))) this.flash(v ? 'Font saved' : 'Font reset'); },
+          size: s.drafts[zk] != null ? s.drafts[zk] : (s.content[zk] || ''),
+          onSize: e => { const v = e.target.value; this.setState(p => ({ drafts: { ...p.drafts, [zk]: v } })); },
+          onSizeSave: async () => { const raw = this.state.drafts[zk]; if (raw == null) return; const v = String(raw).trim(), n = Math.round(+v);
+            if (v !== '' && !(n >= 8 && n <= 160)) { this.flash('Size must be 8–160 px'); return; }
+            const ok = v === '' ? (s.content[zk] ? await this.dropKey(zk) : true) : await this.putKey(zk, String(n));
+            if (ok) { this.setState(p => { const d = { ...p.drafts }; delete d[zk]; return { drafts: d }; }); this.flash(v === '' ? 'Size reset' : 'Size saved'); } } } : { hasFmt: false };
+        return { ...fmt, label: t.label, rows: t.rows, value, clean: !dirty, saveBg: dirty ? '#1d1a16' : '#b8b2a7',
           custom: saved != null, state: dirty ? 'Unsaved' : (saved != null ? 'Edited' : 'Original'),
           onInput: e => { const v = e.target.value; this.setState(p => ({ drafts: { ...p.drafts, [t.k]: v } })); },
           onSave: async () => {

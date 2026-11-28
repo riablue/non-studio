@@ -32,7 +32,7 @@ input,select,textarea,button{font:inherit}
 [data-m=senior]{width:100%!important}
 [data-m=personal]{margin-left:0!important}
 [data-m=bts-img]{margin:0 calc(-1 * clamp(20px,4vw,56px))!important;max-width:none!important;flex:0 0 auto!important;width:calc(100% + 2 * clamp(20px,4vw,56px))}
-[data-m=bts-img] > div:last-child{padding:0 clamp(20px,4vw,56px)}
+[data-m=bts-img] > div:first-child{padding:0 clamp(20px,4vw,56px)}
 [data-m=col]{gap:64px!important}
 [data-m=ov-photo]{grid-column:3 / 13!important}
 [data-m=ov-text]{grid-column:1 / 13!important;font-size:14px!important}
@@ -125,8 +125,8 @@ input,select,textarea,button{font:inherit}
   <div data-m="bts-sticky" style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;padding:0 clamp(20px,4vw,56px)">
     <div style="width:100%;display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,96px);align-items:center">
       <div data-ex-fade="1" data-m="bts-img" style="flex:1 1 420px;min-width:0;max-width:680px">
+        <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span data-cms="cat.5" style="font-family:'Times New Roman',Times,serif;text-transform:uppercase;letter-spacing:-0.04em;font-size:clamp(20px,2vw,28px);line-height:1">Personal Portrait</span><span onClick="{{ open5 }}" style="font-size:15px;font-weight:600;letter-spacing:-0.01em;cursor:pointer">View work →</span></div>
         <div data-ex-ph="1" style="width:100%;aspect-ratio:960/652"></div>
-        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span data-cms="cat.5" style="font-family:'Times New Roman',Times,serif;text-transform:uppercase;letter-spacing:-0.04em;font-size:clamp(20px,2vw,28px);line-height:1">Personal Portrait</span><span onClick="{{ open5 }}" style="font-size:15px;font-weight:600;letter-spacing:-0.01em;cursor:pointer">View work →</span></div>
       </div>
       <p data-ex-fade="1" data-lines="1" data-m="bts-text" style="margin:0;flex:1 1 260px;min-width:0;max-width:460px;font-family:'Times New Roman',Times,serif;font-weight:400;letter-spacing:0.14em;font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:#1d1a16"><sc-for list="{{ bWords }}" as="w" hint-placeholder-count="30"><span data-w="1" style="display:inline-block;margin-right:0.55em;opacity:0;will-change:transform,opacity">{{ w }}</span></sc-for></p>
     </div>
@@ -241,7 +241,7 @@ input,select,textarea,button{font:inherit}
         <div style="font-family:'Courier Prime',ui-monospace,monospace;font-size:13px;color:#4a463f">Preferred delivery timing</div>
         <div style="display:flex;flex-wrap:wrap;gap:4px 32px">
           <sc-for list="{{ deliveryOpts }}" as="o" hint-placeholder-count="3">
-            <button onClick="{{ o.pick }}" style="display:flex;align-items:flex-start;gap:12px;min-height:44px;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:'Times New Roman',Times,serif;font-size:19px;color:#1d1a16"><span style="width:18px;height:18px;flex:none;border:1.5px solid #2a2620;display:flex;align-items:center;justify-content:center;font-family:'Courier Prime',ui-monospace,monospace;font-weight:700;font-size:17px;line-height:1;color:#a8352a;border-radius:50%">{{ o.mark }}</span><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px">{{ o.label }}<span style="font-family:'Courier Prime',ui-monospace,monospace;font-size:12px;color:#4a463f">{{ o.sub }}</span></span></button>
+            <button onClick="{{ o.pick }}" style="display:flex;align-items:flex-start;gap:12px;min-height:44px;text-align:left;background:none;border:0;padding:0;cursor:pointer;font-family:'Times New Roman',Times,serif;font-size:19px;color:#1d1a16"><span style="width:18px;height:18px;flex:none;box-sizing:border-box;border:1.5px solid #2a2620;border-radius:50%;background:rgba(168,53,42,{{ o.dot }});box-shadow:inset 0 0 0 3px #ece4d1"></span><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px">{{ o.label }}<span style="font-family:'Courier Prime',ui-monospace,monospace;font-size:12px;color:#4a463f">{{ o.sub }}</span></span></button>
           </sc-for>
         </div>
         <div style="font-family:'Courier Prime',ui-monospace,monospace;font-size:13px;color:#4a463f">Have a deadline? Add it in the notes. Rush delivery may cost extra.</div>
@@ -259,7 +259,8 @@ input,select,textarea,button{font:inherit}
           <input type="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="you@example.com" style="width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #2a2620;border-radius:0;padding:8px 2px;font-family:'Courier Prime',ui-monospace,monospace;font-size:17px;color:#1d1a16;outline:none" style-focus="border-bottom-color:#a8352a"></label>
       </div>
       <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Times New Roman',Times,serif;font-style:italic;font-size:17px;color:#3d3a35">Anything else you’d like us to know? (optional)</span>
-        <textarea value="{{ notes }}" onChange="{{ setNotes }}" rows="4" placeholder="Ideas, references, a delivery deadline, or help choosing a location…" style="width:100%;box-sizing:border-box;border:0;outline:none;resize:vertical;padding:4px 2px;font-family:'Courier Prime',ui-monospace,monospace;font-size:17px;line-height:32px;color:#1d1a16;background:repeating-linear-gradient(180deg,transparent 0 31px,#2a2620 31px 32px);background-attachment:local"></textarea>
+        <textarea value="{{ notes }}" onChange="{{ setNotes }}" rows="4" maxLength="{{ notesMax }}" placeholder="Ideas, references, a delivery deadline, or help choosing a location…" style="width:100%;box-sizing:border-box;border:0;outline:none;resize:vertical;padding:4px 2px;font-family:'Courier Prime',ui-monospace,monospace;font-size:17px;line-height:32px;color:#1d1a16;background:repeating-linear-gradient(180deg,transparent 0 31px,#2a2620 31px 32px);background-attachment:local"></textarea>
+      <span style="align-self:flex-end;font-family:'Courier Prime',ui-monospace,monospace;font-size:12px;color:#4a463f">{{ notesCount }}</span>
       </label>
     </div>
    </div>
@@ -279,7 +280,10 @@ input,select,textarea,button{font:inherit}
   </div>
 
   <div data-reveal="0.2" style="opacity:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:clamp(32px,5vw,64px);font-family:'Courier Prime',ui-monospace,monospace;font-size:13px;letter-spacing:0.08em">
+    <span style="display:inline-flex;align-items:center;gap:12px">
     <a href="https://instagram.com" data-cms-href="instagram" target="_blank" rel="noopener" aria-label="NON STUDIO on Instagram" style="color:#f3f1ec;display:inline-flex;align-items:center;gap:8px" style-hover="color:#a8352a">NON STUDIO<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:-1px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+    <a href="https://facebook.com" data-cms-href="facebook" target="_blank" rel="noopener" aria-label="NON STUDIO on Facebook" style="color:#f3f1ec;display:inline-flex;align-items:center" style-hover="color:#a8352a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:-1px"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><path d="M15.6 7.6h-1.7a2.3 2.3 0 0 0-2.3 2.3v11.6M9.2 13h6" stroke-linecap="round"></path></svg></a>
+    </span>
     <a href="#top" style="color:#f3f1ec" style-hover="color:#a8352a">BACK TO THE TOP</a>
   </div>
  </div>
@@ -309,10 +313,7 @@ input,select,textarea,button{font:inherit}
               <sc-for list="{{ band.texts }}" as="tx" hint-placeholder-count="0">
                 <div data-gal="1" data-gal-t="1" data-sp="{{ tx.sp }}" style="grid-column:{{ tx.col }};margin-top:{{ tx.mt }};position:relative;padding:clamp(4px,1vw,12px) 0">
                   <div style="opacity:0;will-change:transform,opacity,filter">
-                    <sc-if value="{{ tx.s0 }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'Times New Roman',Times,serif;font-size:clamp(30px,3.6vw,56px);line-height:0.95;letter-spacing:-0.045em;text-wrap:pretty;color:#161513">{{ tx.text }}</p></sc-if>
-                    <sc-if value="{{ tx.s1 }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'Courier Prime',ui-monospace,monospace;font-size:13px;line-height:1.45;max-width:30ch;text-wrap:pretty;color:#161513">{{ tx.text }}</p></sc-if>
-                    <sc-if value="{{ tx.s2 }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'Times New Roman',Times,serif;font-style:italic;font-size:clamp(22px,2.2vw,34px);line-height:1.1;letter-spacing:-0.02em;max-width:18ch;text-wrap:pretty;color:#161513">{{ tx.text }}</p></sc-if>
-                    <sc-if value="{{ tx.s3 }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'Courier Prime',ui-monospace,monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;text-wrap:pretty;color:#161513">{{ tx.text }}</p></sc-if>
+                    <p style="margin:0;font-family:{{ tx.ff }};font-size:{{ tx.fs }};line-height:{{ tx.lh }};letter-spacing:{{ tx.ls }};font-style:{{ tx.fst }};text-transform:{{ tx.tt }};max-width:{{ tx.mw }};text-wrap:pretty;color:#161513">{{ tx.text }}</p>
                   </div>
                 </div>
               </sc-for>
@@ -368,11 +369,19 @@ const BANDS = {
 const TXT_D = [['4 / span 2', '2vw'], ['10 / span 3', '6vw'], ['1 / span 3', '9vw'], ['10 / span 3', '3vw']];
 const TXT_M = [['1 / span 3', '0vw'], ['2 / span 3', '0vw'], ['1 / span 2', '0vw'], ['3 / span 2', '0vw']];
 const SP = [0.12, -0.08, 0.22, -0.14, 0.06, 0.26, -0.1, 0.16, -0.18, 0.1, 0.2];
-function layMosaic(items, mob, texts, k) {
+const FONTS = { times: "'Times New Roman',Times,serif", instrument: "'Instrument Serif',serif", archivo: "'Archivo Narrow','Arial Narrow',sans-serif", courier: "'Courier Prime',ui-monospace,monospace", mono: "'Share Tech Mono',ui-monospace,monospace", vibes: "'Great Vibes',cursive", rocksalt: "'Rock Salt',cursive" };
+const STY = [
+  { ff: FONTS.times, fs: 'clamp(30px,3.6vw,56px)', lh: '0.95', ls: '-0.045em', fst: 'normal', tt: 'none', mw: 'none' },
+  { ff: FONTS.courier, fs: '13px', lh: '1.45', ls: 'normal', fst: 'normal', tt: 'none', mw: '30ch' },
+  { ff: FONTS.times, fs: 'clamp(22px,2.2vw,34px)', lh: '1.1', ls: '-0.02em', fst: 'italic', tt: 'none', mw: '18ch' },
+  { ff: FONTS.courier, fs: '12px', lh: 'normal', ls: '0.12em', fst: 'normal', tt: 'uppercase', mw: 'none' }
+];
+const fsz = n => n < 20 ? n + 'px' : 'clamp(' + Math.max(14, Math.round(n * 0.55)) + 'px,' + (n / 14.4).toFixed(2) + 'vw,' + n + 'px)';
+function layMosaic(items, mob, texts, k, fmts) {
   k = k || 0; const P = BANDS[mob ? 'm' : 'd'], bands = [], N = mob ? 4 : 12, flip = k % 2 === 1; let i = 0, b = 0;
   const C = (c, s) => (flip ? N - (c + s - 1) + 1 : c) + ' / span ' + s;
   const CT = str => { const m = str.match(/(\d+) \/ span (\d+)/); return C(+m[1], +m[2]); };
-  const mkT = (t, j, pos) => { const st = (j + k) % 4; return { text: t, col: CT(pos[0]), mt: pos[1], s0: st === 0, s1: st === 1, s2: st === 2, s3: st === 3, sp: String(SP[(j * 3 + 4 + k) % SP.length] * 0.6) }; };
+  const mkT = (t, j, pos) => { const st = (j + k) % 4, f = (fmts || [])[j] || {}, base = STY[st]; return Object.assign({}, base, f.ff ? { ff: f.ff } : {}, f.sz ? { fs: fsz(f.sz), lh: f.sz >= 20 ? '1.05' : '1.45' } : {}, { text: t, col: CT(pos[0]), mt: pos[1], sp: String(SP[(j * 3 + 4 + k) % SP.length] * 0.6) }); };
   while (i < items.length) {
     const bi = (b + k) % P.length, spec = P[bi], row = [];
     for (const [c, s, big, mt] of spec) { if (i >= items.length) break; const it = items[i];
@@ -401,7 +410,7 @@ const SHOOTS = ['Model Portfolio','Commercial','Graduation','Couples','Personal 
 const DELIV = ['Standard','Rush, if available','I’m flexible'];
 class Component extends DCLogic {
   catRef = React.createRef();
-  state = { cat: -1, slide: 0, ym: [2026, 9], date: null, flex: false, shoot: null, delivery: 'Standard', city: 'Los Angeles', location: '', name: '', email: '', notes: '', sent: false, err: '' };
+  state = { cat: -1, slide: 0, ym: [new Date().getFullYear(), new Date().getMonth()], date: null, flex: false, shoot: null, delivery: 'Standard', city: 'Los Angeles', location: '', name: '', email: '', notes: '', sent: false, err: '' };
   formNo = String(1000 + Math.floor(Math.random() * 9000));
   formVals() {
     const s = this.state, [y, m] = s.ym;
@@ -424,8 +433,8 @@ class Component extends DCLogic {
       noDate: !d, dateLabel: d ? DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() : '',
       flexMark: s.flex ? 'X' : '', toggleFlex: () => this.setState({ flex: !s.flex }),
       shootOpts: SHOOTS.map(l => ({ label: l, mark: s.shoot === l ? 'X' : '', pick: () => this.setState({ shoot: l, err: '' }) })),
-      deliveryOpts: DELIV.map(l => ({ label: l, sub: l === 'Standard' ? 'Usually 2 weeks' : '', mark: s.delivery === l ? '●' : '', pick: () => this.setState({ delivery: l }) })),
-      city: s.city, location: s.location, name: s.name, email: s.email, notes: s.notes,
+      deliveryOpts: DELIV.map(l => ({ label: l, sub: l === 'Standard' ? 'Usually 2 weeks' : '', dot: s.delivery === l ? 1 : 0, pick: () => this.setState({ delivery: l }) })),
+      city: s.city, location: s.location, name: s.name, email: s.email, notes: s.notes, notesMax: 500, notesCount: (s.notes || '').length + ' / 500',
       setCity: set('city'), setLocation: set('location'), setName: set('name'), setEmail: set('email'), setNotes: set('notes'),
       summary: parts.join(' · '),
       deliverySummary: s.delivery === 'I’m flexible' ? 'Flexible delivery' : s.delivery.replace(', if available', '') + ' delivery requested',
@@ -441,8 +450,8 @@ class Component extends DCLogic {
         const d = s.date;
         const row = { form_no: this.formNo, name: s.name.trim(), email: s.email.trim(), shoot: s.shoot, shoot_date: d ? d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') : null, flexible_date: !!s.flex, city: s.city, location: s.location || null, delivery: s.delivery, notes: s.notes || null };
         fetch(cfg.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/inquiries', { method: 'POST', headers: Object.assign({ apikey: cfg.SUPABASE_ANON_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, cfg.SUPABASE_ANON_KEY.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY }), body: JSON.stringify(row) })
-          .then(r => { if (!r.ok) throw new Error(r.status); this.setState({ sent: true, err: '' }); })
-          .catch(() => this.setState({ err: 'Something went wrong. Please try again or email us.' }))
+          .then(async r => { if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.message || j.hint || ''; } catch (e) {} console.error('Inquiry failed', r.status, m); throw new Error(r.status + (m ? ' · ' + m : '')); } this.setState({ sent: true, err: '' }); })
+          .catch(e => this.setState({ err: 'Something went wrong (' + (e && e.message || 'network') + '). Please try again or email us.' }))
           .finally(() => { this.sending = false; });
       },
       reset: () => this.setState({ sent: false, date: null, flex: false, shoot: null, location: '', name: '', email: '', notes: '', err: '' })
@@ -475,10 +484,10 @@ class Component extends DCLogic {
           const g = el._g || (el._g = { e: 0, x, py, t0: now + (r.top < vh ? qi++ : 0) * 160 + (this.state.mob ? 120 : 250) });
           const et = now < g.t0 ? 0 : e;
           g.e += (et - g.e) * (et > g.e ? (this.state.mob ? 0.05 : 0.022) : L); g.x += (x - g.x) * L; g.py += (py - g.py) * L;
-          const dx = txt ? 0 : (vw / 2 - (r.left + r.width / 2)) * 0.22 * (1 - g.e);
-          const s = txt ? 1 - 0.04 * g.x : (1 + 0.16 * (1 - g.e)) * (1 - 0.1 * g.x), b = 10 * g.x;
+          const dx = txt ? 0 : (vw / 2 - (r.left + r.width / 2)) * 0.1 * (1 - g.e);
+          const s = txt ? 1 - 0.04 * g.x : (1 + 0.07 * (1 - g.e)) * (1 - 0.1 * g.x), b = 10 * g.x;
           inn.style.opacity = (Math.pow(g.e, 1.6) * (1 - 0.25 * g.x)).toFixed(3);
-          inn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + ((1 - g.e) * 30 + g.py).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+          inn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + ((1 - g.e) * 14 + g.py).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
           inn.style.filter = b > 0.05 ? 'blur(' + b.toFixed(2) + 'px) saturate(' + (1 - 0.8 * g.x).toFixed(3) + ')' : 'none';
           el.style.zIndex = g.e < 0.98 ? '1' : '';
           if (veil) veil.style.opacity = (0.55 * g.x).toFixed(3);
@@ -695,7 +704,7 @@ class Component extends DCLogic {
       for (let n = 1; n <= 25; n++) { const id = 'cat' + (k + 1) + '-' + n, src = M['img:' + id]; if (src) items.push({ id, src, view: M['view:' + id] || '', hz: M['shape:' + id] === 'h' }); }
       if (!items.length) for (let n = 1; n <= 25; n++) items.push({ id: 'ph' + (k + 1) + '-' + n, src: '', view: '', hz: n % 5 === 3 });
       const on = k === this.state.cat, pk = !!this.state.packed;
-      return { pdisplay: on && pk ? 'flex' : 'none', packRows: layPack(items, this.state.mob, k), display: on && !pk ? 'flex' : 'none', bands: layMosaic(items, this.state.mob, [1, 2, 3, 4].map(j => M['txt:gal.' + (k + 1) + '.' + j] ?? GAL_TXT[j - 1]), k), cols: this.state.mob ? 4 : 12, empty: false };
+      return { pdisplay: on && pk ? 'flex' : 'none', packRows: layPack(items, this.state.mob, k), display: on && !pk ? 'flex' : 'none', bands: layMosaic(items, this.state.mob, [1, 2, 3, 4].map(j => M['txt:gal.' + (k + 1) + '.' + j] ?? GAL_TXT[j - 1]), k, [1, 2, 3, 4].map(j => ({ ff: FONTS[M['font:gal.' + (k + 1) + '.' + j]] || '', sz: Math.min(160, Math.max(8, +M['size:gal.' + (k + 1) + '.' + j] || 0)) || 0 }))), cols: this.state.mob ? 4 : 12, empty: false };
     });
     IMGS.forEach((_, i) => { v['open' + i] = open(i); });
     v.bWords = ((window.NON_CMS || {})['txt:bts'] || 'At NON STUDIO, these are our starting points. Through conversation, thoughtful styling, and a considered approach to light and composition, we create photographs that feel personal to you.').split(/\s+/).filter(Boolean);
